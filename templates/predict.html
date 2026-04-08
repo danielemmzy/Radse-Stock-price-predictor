@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="hero">
+    <div class="container">
+        <div class="hero-content">
+            
+
+            <!-- Beautiful Result Display -->
+            {% if prediction is not none %}
+            <div class="result-card">
+                <div class="result-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Predicted Closing Price</h4>
+                </div>
+                
+                <div class="price-box">
+                    <span class="currency">$</span>
+                    <span class="price">{{ prediction }}</span>
+                </div>
+                
+                <p class="confidence">
+                    This prediction is based on your entered market data using our AI model.
+                </p>
+                
+                <a href="/" class="new-prediction-btn">
+                    Make Another Prediction
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

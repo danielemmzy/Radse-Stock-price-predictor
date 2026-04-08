@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Predict Tomorrow's <span>Stock Price</span></h1>
+                <p>Professional AI-powered predictions using real market data</p>
+
+                <!-- Prediction Card -->
+                <div class="card">
+                    <h3>Enter Stock Details</h3>
+                    
+                    <form action="/predict/" method="POST">
+                        <div class="form-group">
+                            <label class="form-label">Open Price</label>
+                            <div class="input-wrapper">
+                                <span>$</span>
+                                <input type="number" step="0.01" name="Open" placeholder="245.50" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">High Price</label>
+                            <div class="input-wrapper">
+                                <span>$</span>
+                                <input type="number" step="0.01" name="High" placeholder="250.75" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Low Price</label>
+                            <div class="input-wrapper">
+                                <span>$</span>
+                                <input type="number" step="0.01" name="Low" placeholder="242.30" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Volume</label>
+                            <input type="number" name="Volume" placeholder="12456789" required>
+                        </div>
+
+                        <button type="submit" class="btn">
+                            Predict Closing Price
+                        </button>
+                    </form>
+
+                    <!-- Result will be shown here after submission -->
+                    <div class="result" id="result">
+                        <h5>Predicted Closing Price</h5>
+                        <h2 id="predictedPrice"></h2>
+                    </div>
+                </div>
+{% endblock %}

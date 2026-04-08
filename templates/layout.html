@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radse • Stock Predictor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(90deg, #00ff9d, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%),
+                        url('https://source.unsplash.com/random/1920x1080/?stock-market,finance') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.85);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: #00ff9d;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: #aaaaaa;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            padding: 3.5rem 3rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .card h3 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #bbbbbb;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper span {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 1.1rem 1.5rem 1.1rem 3.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #00ff9d;
+            box-shadow: 0 0 0 4px rgba(0, 255, 157, 0.15);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1.4rem;
+            background: linear-gradient(90deg, #00ff9d, #00d4ff);
+            color: #000;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 255, 157, 0.4);
+        }
+
+        .result {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: rgba(0, 255, 157, 0.08);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            border-radius: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .result h5 {
+            color: #00ff9d;
+            margin-bottom: 0.5rem;
+        }
+
+        .result h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .result-card {
+    background: rgba(0, 255, 157, 0.08);
+    border: 1px solid rgba(0, 255, 157, 0.35);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    margin-top: 3rem;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.result-header i {
+    font-size: 2rem;
+    color: #00ff9d;
+}
+
+.result-header h4 {
+    color: #00ff9d;
+    font-weight: 600;
+    margin: 0;
+}
+
+.price-box {
+    font-size: 4.2rem;
+    font-weight: 700;
+    margin: 1.5rem 0;
+    color: white;
+}
+
+.price-box .currency {
+    font-size: 2.2rem;
+    vertical-align: super;
+    margin-right: 8px;
+    opacity: 0.9;
+}
+
+.confidence {
+    color: #aaaaaa;
+    font-size: 1.05rem;
+    max-width: 420px;
+    margin: 1.8rem auto 2.5rem;
+}
+
+.new-prediction-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: #00ff9d;
+    border: 2px solid #00ff9d;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.new-prediction-btn:hover {
+    background: #00ff9d;
+    color: #000;
+    transform: translateY(-3px);
+}
+    </style>
+</head>
+    <body>
+            <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">RADSE</div>
+            <div style="font-size: 1.1rem; color: #888;">Stock Predictor</div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+</body>
+<footer>
+                    Powered by Radse AI • Accurate • Instant
+                </footer>
+</html>
