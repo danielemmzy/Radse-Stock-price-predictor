@@ -98,10 +98,10 @@ danielemmzy-Radse-Stock-price-predictor-91057e5/
 
 ## 🖼️ Screenshots
 
-<img src="https://placehold.co/800x450/2d2d4d/ffffff?text=Stock+Prediction+Dashboard" alt="App Screenshot 1" width="100%">
+<img src="static/pred_form.png" alt="App Screenshot 1" width="100%">
 <em><p align="center">The intuitive dashboard where users can view market trends and input data for forecasting.</p></em>
 
-<img src="https://placehold.co/800x450/2d2d4d/ffffff?text=Prediction+Results+View" alt="App Screenshot 2" width="100%">
+<img src="static/pred.png" alt="App Screenshot 2" width="100%">
 <em><p align="center">Detailed view of the generated price prediction based on the machine learning model output.</p></em>
 
 ---
